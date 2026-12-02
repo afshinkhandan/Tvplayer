@@ -3,7 +3,7 @@ name: Build Android TV APK
 on:
   push:
     paths:
-      - 'TvPlayer.zip'
+      - 'TvPlayer-Enhanced.zip'
       - '.github/workflows/build.yml'
   workflow_dispatch:
 
@@ -26,21 +26,21 @@ jobs:
         with:
           packages: 'platform-tools platforms;android-34 build-tools;34.0.0'
 
+      - name: Extract project
+        run: unzip -q -o TvPlayer-Enhanced.zip
+
       - uses: gradle/actions/setup-gradle@v6
         with:
           gradle-version: '8.7'
           cache-provider: basic
 
-      - name: Extract project
-        run: unzip -q -o TvPlayer.zip
-
       - name: Build debug APK
-        run: bash TvPlayer/ci-build.sh
+        run: bash TvPlayer-Enhanced/ci-build.sh
 
       - name: Upload APK
         uses: actions/upload-artifact@v7
         with:
           name: TvPlayer-Android-TV-debug
-          path: TvPlayer/app/build/outputs/apk/debug/*.apk
+          path: TvPlayer-Enhanced/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14
